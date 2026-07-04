@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nimble-sanjay-31759148cb-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-308715-coll-7dec9d6300c0425f8865487c683f8e89/ # e.g. /infallible-naveen-... nimble-sanjay-31759148cb/
+  scaleTargetRef:
+    name: nimble-sanjay-31759148cb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nimble-sanjay-31759148cb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
